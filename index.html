@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitch Shifter Service - Privacy Policy</title>
+    <meta name="description"
+        content="Official Privacy Policy for Pitch Shifter Service. Learn about our local audio processing and commitment to user privacy.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --primary-accent: #ff6d00;
+            --secondary-accent: #1b5ebd;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-glow: rgba(27, 94, 189, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Glow Background Blobs */
+        .bg-glow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .glow-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.6;
+            animation: float-around 25s infinite alternate ease-in-out;
+        }
+
+        .blob-orange {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 109, 0, 0.2) 0%, rgba(255, 109, 0, 0) 70%);
+            top: -10%;
+            left: -10%;
+        }
+
+        .blob-blue {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(27, 94, 189, 0.25) 0%, rgba(27, 94, 189, 0) 70%);
+            bottom: -15%;
+            right: -10%;
+            animation-duration: 30s;
+        }
+
+        @keyframes float-around {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(50px, 40px) scale(1.1);
+            }
+
+            100% {
+                transform: translate(-30px, -20px) scale(0.95);
+            }
+        }
+
+        /* Container Layout */
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Styling */
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            background: linear-gradient(135deg, #ffffff 40%, #ffbb80 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        /* Main Content Grid */
+        .main-content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: sticky;
+            top: 40px;
+            height: fit-content;
+        }
+
+        .nav-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .nav-card h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary-accent);
+            margin-bottom: 16px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: block;
+            padding: 6px 0;
+            border-left: 2px solid transparent;
+            padding-left: 12px;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+            border-left-color: var(--primary-accent);
+            padding-left: 16px;
+        }
+
+        /* Content Sections */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        section {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 35px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: border-color 0.3s ease;
+        }
+
+        section:hover {
+            border-color: rgba(255, 109, 0, 0.25);
+        }
+
+        h2.section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2.section-title::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 24px;
+            background-color: var(--primary-accent);
+            border-radius: 4px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        strong {
+            color: #ffffff;
+        }
+
+        /* Custom Bullet List */
+        .bullet-list {
+            list-style: none;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 24px;
+            color: var(--text-secondary);
+        }
+
+        .bullet-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary-accent);
+            font-weight: bold;
+        }
+
+        /* Permissions Table */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th,
+        td {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        th {
+            background-color: rgba(255, 255, 255, 0.02);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        td {
+            color: var(--text-secondary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge {
+            background-color: rgba(255, 109, 0, 0.12);
+            color: var(--primary-accent);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 109, 0, 0.2);
+            display: inline-block;
+        }
+
+        .badge-green {
+            background-color: rgba(34, 197, 94, 0.1);
+            color: #4ade80;
+            border-color: rgba(34, 197, 94, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--primary-accent);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                top: 0;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Ambient glowing backgrounds -->
+    <div class="bg-glow-container">
+        <div class="glow-blob blob-orange"></div>
+        <div class="glow-blob blob-blue"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo-container">
+                <!-- Inline SVG representing our new glassmorphic pitch-shifter icon -->
+                <svg width="100" height="100" viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    style="filter: drop-shadow(0px 8px 16px rgba(0, 0, 0, 0.3));">
+                    <!-- Glass Background -->
+                    <rect x="22" y="22" width="64" height="64" rx="16" fill="rgba(255, 255, 255, 0.04)"
+                        stroke="rgba(255, 255, 255, 0.3)" stroke-width="1.5" />
+                    <path
+                        d="M22 38C22 29.1634 29.1634 22 38 22H70C78.8366 22 86 29.1634 86 38V70C86 78.8366 78.8366 86 70 86H38C29.1634 86 22 78.8366 22 70V38Z"
+                        fill="url(#paint0_linear)" style="mix-blend-mode: overlay;" />
+
+                    <!-- Specular Sheen -->
+                    <path d="M38 22H54L22 54V38C22 29.1634 29.1634 22 38 22Z" fill="white" fill-opacity="0.08" />
+
+                    <!-- Orange Waveform Glow -->
+                    <path d="M37 54C43 54 44 34 49 34C54 34 54 74 59 74C64 74 65 54 71 54" stroke="#ff6d00"
+                        stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.2" />
+                    <!-- Orange Waveform Main Line -->
+                    <path d="M37 54C43 54 44 34 49 34C54 34 54 74 59 74C64 74 65 54 71 54" stroke="#ff6d00"
+                        stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                    <!-- Minus Button (Glassmorphic) -->
+                    <rect x="25" y="47" width="12" height="12" rx="2.5" fill="rgba(255, 255, 255, 0.08)"
+                        stroke="rgba(255, 255, 255, 0.25)" stroke-width="0.8" />
+                    <line x1="28.5" y1="53" x2="33.5" y2="53" stroke="white" stroke-width="1.2"
+                        stroke-linecap="round" />
+
+                    <!-- Plus Button (Glassmorphic) -->
+                    <rect x="71" y="47" width="12" height="12" rx="2.5" fill="rgba(255, 255, 255, 0.08)"
+                        stroke="rgba(255, 255, 255, 0.25)" stroke-width="0.8" />
+                    <line x1="74" y1="53" x2="80" y2="53" stroke="white" stroke-width="1.2" stroke-linecap="round" />
+                    <line x1="77" y1="50" x2="77" y2="56" stroke="white" stroke-width="1.2" stroke-linecap="round" />
+
+                    <defs>
+                        <linearGradient id="paint0_linear" x1="22" y1="22" x2="86" y2="86"
+                            gradientUnits="userSpaceOnUse">
+                            <stop stop-color="white" stop-opacity="0.15" />
+                            <stop offset="0.3" stop-color="white" stop-opacity="0.05" />
+                            <stop offset="0.5" stop-color="white" stop-opacity="0.25" />
+                            <stop offset="0.55" stop-color="white" stop-opacity="0.4" />
+                            <stop offset="0.6" stop-color="white" stop-opacity="0.05" />
+                            <stop offset="1" stop-color="white" stop-opacity="0.02" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h1>Pitch Shifter Service</h1>
+            <p class="subtitle">Application Privacy Policy</p>
+        </header>
+
+        <!-- Main Layout Grid -->
+        <main class="main-content">
+            <!-- Sidebar (TOC) -->
+            <aside class="sidebar">
+                <nav class="nav-card">
+                    <h2>Navigation</h2>
+                    <ul class="nav-links">
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#permissions">App Permissions</a></li>
+                        <li><a href="#data-processing">Data Processing</a></li>
+                        <li><a href="#security">Security Measures</a></li>
+                        <li><a href="#third-party">Third-Party Policy</a></li>
+                        <li><a href="#contact">Contact Support</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Content Area -->
+            <div class="content-area">
+
+                <!-- Overview -->
+                <section id="overview">
+                    <h2 class="section-title">Overview</h2>
+                    <p>Welcome to the Privacy Policy page for the <strong>Pitch Shifter Service</strong> Android
+                        application. We understand how important privacy is to our users, and we are committed to being
+                        completely transparent about how our application operates.</p>
+                    <p>The Pitch Shifter Service is designed as a utility app that captures local system audio output,
+                        modifies its pitch in real-time, and routes it to the voice communication channel. The entire
+                        lifecycle of this utility happens directly on your device, prioritizing your security and data
+                        control.</p>
+                    <p><strong>Core Privacy Statement:</strong> This application does not collect, record, save, store,
+                        transmit, or share any personal information, audio streams, or device metrics. It works entirely
+                        offline with local execution.</p>
+                </section>
+
+                <!-- App Permissions -->
+                <section id="permissions">
+                    <h2 class="section-title">App Permissions</h2>
+                    <p>To perform its real-time audio routing and pitch-shifting features, the application requires
+                        several Android permissions. Below is an explanation of why each permission is necessary and how
+                        it is used:</p>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Permission</th>
+                                    <th>Purpose</th>
+                                    <th>Data Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>RECORD_AUDIO</strong></td>
+                                    <td>Allows the service to capture your system's playback audio (via MediaProjection)
+                                        to process and alter the pitch.</td>
+                                    <td><span class="badge badge-green">In-Memory / Local Only</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>SYSTEM_ALERT_WINDOW</strong><br>(Draw Over Other Apps)</td>
+                                    <td>Required to overlay the floating control panel on your screen so you can adjust
+                                        pitch/volume while using other apps.</td>
+                                    <td><span class="badge badge-green">Local Only</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>FOREGROUND_SERVICE</strong><br>&amp; <strong>MEDIA_PROJECTION</strong>
+                                    </td>
+                                    <td>Necessary to continue the pitch-shifting background service without interruption
+                                        when other apps are active.</td>
+                                    <td><span class="badge badge-green">Local Only</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MODIFY_AUDIO_SETTINGS</strong></td>
+                                    <td>Allows the app to mute default media output stream volume to prevent duplicate
+                                        audio echoing.</td>
+                                    <td><span class="badge badge-green">Local Only</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Data Processing -->
+                <section id="data-processing">
+                    <h2 class="section-title">Data Processing</h2>
+                    <p>The Pitch Shifter Service process operates under a transient real-time pipeline:</p>
+                    <ul class="bullet-list">
+                        <li><strong>In-Memory Processing:</strong> Captured audio samples are read into a temporary
+                            buffer in RAM as raw digital numbers.</li>
+                        <li><strong>Zero Disk Storage:</strong> The raw audio is processed directly within the memory
+                            buffer and written out immediately to the active hardware track. No audio data is written to
+                            the device's storage.</li>
+                        <li><strong>Immediate Deallocation:</strong> Once the audio buffer has been shifted and
+                            outputted, it is immediately discarded. No history of past audio playback is retained.</li>
+                        <li><strong>Zero Network Access:</strong> Pitch Shifter Service does not request the Android
+                            Internet permission, making it structurally impossible to transmit any captured data to
+                            external servers.</li>
+                    </ul>
+                </section>
+
+                <!-- Security Measures -->
+                <section id="security">
+                    <h2 class="section-title">Security Measures</h2>
+                    <p>We take several steps to make sure your execution environment is completely secure:</p>
+                    <p><strong>Loop Mitigation &amp; Exclusion:</strong> When capturing audio using the Android Media
+                        Projection API, the system automatically excludes the app's own process UID from the
+                        configuration capture. This guarantees that modified playback from our app cannot loop back into
+                        the audio recorder, protecting your device from feedback screeching and stabilizing resource
+                        consumption.</p>
+                    <p><strong>Secure Sandboxing:</strong> Android's default security sandboxing isolates the Pitch
+                        Shifter Service process, ensuring that other unauthorized applications on your system cannot tap
+                        into our in-memory audio buffers.</p>
+                </section>
+
+                <!-- Third-Party Policy -->
+                <section id="third-party">
+                    <h2 class="section-title">Third-Party Policy</h2>
+                    <p>Unlike many modern applications, Pitch Shifter Service does not integrate any third-party ad
+                        networks, telemetry tools, crash reporting libraries (like Firebase Crashlytics), or analytics
+                        SDKs.</p>
+                    <p>We believe that utility software should do exactly what it says and nothing else. There are no
+                        tracking scripts, beacons, or demographic monitoring processes packaged in the codebase.</p>
+                </section>
+
+                <!-- Contact Support -->
+                <section id="contact">
+                    <h2 class="section-title">Contact Support</h2>
+                    <p>If you have any questions, feedback, or concerns regarding our privacy practices or the app's
+                        technical operations, feel free to get in touch with us:</p>
+                    <ul class="bullet-list">
+                        <li><strong>Project Repository:</strong> <a href="https://github.com/logicriftlabs-byte"
+                                target="_blank"
+                                style="color: var(--primary-accent); text-decoration: none; font-weight: 500;">logicriftlabs-byte</a>
+                        </li>
+                        <li><strong>Email Inquiry:</strong> logicriftlabs@gmail.com </li>
+                    </ul>
+                    <p style="margin-top: 20px; font-size: 0.85rem; color: var(--text-secondary);">Last updated: June
+                        20, 2026</p>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Pitch Shifter Service. Built with privacy-first standards. | View on <a
+                    href="https://github.com/logicriftlabs-byte" target="_blank">GitHub</a></p>
+        </footer>
+    </div>
+
+</body>
+
+</html>
